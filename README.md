@@ -8,23 +8,17 @@ Le projet est évalué sur [FinanceBench](https://github.com/patronus-ai/finance
 méthodologie stricte : jeux dev/test séparés par document, intervalles de confiance, tests
 statistiques appariés et juge LLM d'une autre famille que le générateur.
 
-> **État : en construction.** Ce README décrit uniquement ce qui existe aujourd'hui.
+**Démo en ligne** : https://yzyazid8-web.github.io/ledger/ · L'étude d'ablation sur FinanceBench est en cours.
 
-## Avancement
+## En bref
 
-| Jalon | Contenu | État |
-|---|---|---|
-| 0 | Socle : monorepo, outillage, CI | ✅ |
-| 1 | Ingestion : faits XBRL (SEC EDGAR) dans DuckDB, PDF FinanceBench indexés (Qdrant + BM25) | ✅ |
-| 2 | RAG naïf de référence et harnais d'évaluation | ✅ |
-| 3 | Outils : recherche hybride filtrée, faits XBRL typés, calculatrice sûre | ✅ |
-| 3 bis | Rigueur de l'évaluation, suite à un audit externe | ✅ |
-| 4 | Agent ReAct LangGraph : le modèle choisit ses outils, lit leurs résultats, est vérifié | ✅ |
-| 5 | Étude d'ablation (dev en cours, puis passage unique sur le jeu test) | 🔄 en cours |
-| 6 | API FastAPI : étapes de l'agent diffusées en direct (SSE) | ✅ |
-| 7 | Interface Next.js : raisonnement en direct, sources, origine de chaque chiffre | ✅ |
-| 8 | Images Docker construites, testées et publiées par la CI (GHCR) | ✅ |
-| 9 | Déploiement continu sur Azure Container Apps ([guide](docs/deploiement.md)) | ✅ |
+- **Ingestion** : faits XBRL de la SEC dans DuckDB, PDF FinanceBench indexés (Qdrant + BM25).
+- **Référence** : un RAG naïf et un harnais d'évaluation (jeux dev/test séparés, tests appariés).
+- **Outils** : recherche hybride filtrée, faits XBRL typés, calculatrice sûre.
+- **Agent** : ReAct avec LangGraph, qui choisit ses outils et dont chaque réponse est vérifiée.
+- **Application** : API FastAPI qui diffuse les étapes de l'agent en direct (SSE), interface Next.js.
+- **Industrialisation** : images Docker testées et publiées par la CI (GHCR), déploiement continu
+  sur Azure Container Apps ([guide](docs/deploiement.md)).
 
 ## Ce qui fonctionne aujourd'hui
 
