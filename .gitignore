@@ -33,8 +33,3 @@ data-snapshot/
 .idea/
 .DS_Store
 Thumbs.db
-
-# Fichiers d'assistant (AGENTS.md est recréé automatiquement par « next dev »)
-CLAUDE.md
-.claude/
-AGENTS.md
